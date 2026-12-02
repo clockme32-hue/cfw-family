@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CFW Family | التقديم على رتبة ستريمر</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<nav class="nav">
+<div style="display:flex;gap:10px;align-items:center"><div class="logo"><i>CF</i><span>CFW Family</span></div><button class="ib" id="bId" style="display:none;font-family:monospace" type="button"></button></div>
+<div class="tools"><button class="ib" id="bQuick" style="display:none" type="button"></button><button class="ib" id="bAdmin" style="display:none">🛡️ الإدارة</button><button class="ib" id="bSet">⚙️ الإعدادات</button></div>
+</nav>
+</div>
+
+<div id="pub">
+<header class="hero"><div class="wrap">
+<span class="badge">🎮 CFW Family</span>
+<h1>كن ستريمر معنا</h1>
+<p>قدّم الآن على رتبة ستريمر واحصل على مميزات حصرية وظهور لقناتك أمام المجتمع.</p>
+<a class="btn" id="heroBtn" href="#apply">قدّم الآن</a>
+</div></header>
+<main class="wrap">
+<section><h2>مميزات الرتبة</h2><div class="grid">
+<div class="card"><div class="ic">🔔</div><h3>إشعار البث</h3><p>تنبيه تلقائي للأعضاء عند بدء بثك.</p></div>
+<div class="card"><div class="ic">🎨</div><h3>رتبة بلون مميز</h3><p>تظهر فوق الأعضاء وتميّزك في القائمة.</p></div>
+<div class="card"><div class="ic">📢</div><h3>روم خاص للستريمرز</h3><p>للتعاون وتبادل الخبرات.</p></div>
+<div class="card"><div class="ic">⭐</div><h3>دعم وترويج</h3><p>مشاركة قناتك في قنوات السيرفر.</p></div>
+</div></section>
+<section><h2>الشروط المطلوبة</h2><div class="card"><ul>
+<li>امتلاك قناة نشطة على إحدى منصات البث.</li>
+<li>البث بشكل منتظم (مرتين أسبوعيًا على الأقل).</li>
+<li>الالتزام بقوانين السيرفر وقوانين المنصة.</li>
+<li>محتوى لائق وخالٍ من الإساءة والمخالفات.</li>
+</ul></div></section>
+<section id="apply"><h2>نموذج التقديم</h2>
+<div class="card" id="status"><b>حالة طلبك:</b> <span class="st" id="stTag"></span></div>
+<div class="card" id="closed" style="display:none;border-color:var(--err)"><h3>التقديم مغلق حاليًا</h3><p>سيتم فتح باب التقديم قريبًا، تابعنا في السيرفر.</p></div>
+<div class="card" id="lockMsg" style="display:none;border-color:var(--warn);margin-bottom:14px"></div>
+<form id="f" novalidate>
+<div class="row">
+<div><label for="name">الاسم / اللقب</label><input id="name"></div>
+<div><label for="disc">يوزر الديسكورد</label><input id="disc" placeholder="@user"></div>
+</div>
+<div><label>منصة البث</label><div class="plats">
+<label><input type="checkbox" name="plat" value="Twitch"> Twitch</label>
+<label><input type="checkbox" name="plat" value="YouTube"> YouTube</label>
+<label><input type="checkbox" name="plat" value="Kick"> Kick</label>
+<label><input type="checkbox" name="plat" value="TikTok"> TikTok</label>
+</div></div>
+<div><label for="link">رابط القناة</label><input id="link" type="url" dir="ltr" placeholder="https://"></div>
+<div class="row">
+<div><label for="fol">عدد المتابعين</label><input id="fol" type="number" min="0"></div>
+<div><label for="view">متوسط المشاهدين</label><input id="view" type="number" min="0"></div>
+</div>
+<div class="row">
+<div><label for="freq">أيام البث أسبوعيًا</label><select id="freq"><option>1-2</option><option>3-4</option><option>5-6</option><option>يوميًا</option></select></div>
+<div><label for="type">نوع المحتوى</label><select id="type"><option>ألعاب</option><option>دردشة</option><option>رياضة</option><option>تعليمي</option><option>أخرى</option></select></div>
+</div>
+<div><label for="why">لماذا تريد الحصول على الرتبة؟</label><textarea id="why"></textarea></div>
+<label class="chk"><input type="checkbox" id="rules"> أقرّ بأني قرأت قوانين السيرفر وأوافق عليها، وأن المعلومات صحيحة.</label>
+<div class="err" id="err"></div>
+<button class="btn" type="submit">إرسال الطلب</button>
+</form>
+<div class="box" id="result"><h3 id="rt">✅ طلبك جاهز</h3>
+<p id="rp" style="color:var(--muted);margin:0"></p>
+<div id="out"></div>
+<button class="btn" id="copy" type="button">نسخ الطلب</button>
+<button class="btn alt" id="edit" type="button">تعديل</button></div>
+</section>
+<section class="faq"><h2>أسئلة شائعة</h2>
+<details><summary>كم يستغرق الرد على الطلب؟</summary><p>غالبًا من 1 إلى 3 أيام.</p></details>
+<details><summary>هل يمكنني التقديم مرة أخرى بعد الرفض؟</summary><p>نعم، بعد أسبوعين وتحسين المتطلبات.</p></details>
+<details><summary>هل يمكن سحب الرتبة؟</summary><p>نعم عند مخالفة القوانين أو التوقف عن البث لفترة طويلة.</p></details>
+</section>
+</main></div>
+
+<div id="admin"><div class="wrap">
+<section>
+<h2>🛡️ لوحة الإدارة <span class="st" id="roleTag" style="font-size:14px;vertical-align:middle"></span></h2>
+<div class="stat"><div><b id="nAll">0</b>الكل</div><div><b id="nP">0</b>قيد المراجعة</div><div><b id="nA">0</b>مقبول</div><div><b id="nR">0</b>مرفوض</div></div>
+<div class="card" id="ownerBar" style="display:none;margin-bottom:14px"><div class="h" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span><b>حالة التقديم:</b> <span id="openTxt"></span></span><button class="btn sm" id="toggleOpen">فتح / إغلاق</button></div></div>
+<div class="row" style="margin-bottom:14px"><select id="flt"><option value="all">كل الطلبات</option><option value="pending">قيد المراجعة</option><option value="accepted">المقبولة</option><option value="rejected">المرفوضة</option></select><button class="btn alt" id="bBack" type="button">← رجوع للموقع</button></div>
+<div id="list"></div>
+<div class="card" id="grant" style="display:none;margin-top:20px"><h3>منح صلاحية بالمعرّف</h3>
+<p style="margin-bottom:10px">اطلب من الشخص نسخ معرّفه (الظاهر أعلى يمين الصفحة) وأرسله لك، ثم الصقه هنا.</p>
+<div class="row"><input id="gcode" dir="ltr" placeholder="CFW-XXXXXX"><select id="grole"><option value="admin">مشرف (عرض + قبول/رفض)</option><option value="reviewer">مراجع (عرض فقط)</option></select></div>
+<div class="err" id="gerr"></div><button class="btn sm" id="gbtn" type="button">منح الصلاحية</button>
+<div id="rl" style="margin-top:14px"></div></div>
+<div class="card" style="margin-top:20px"><h3>نظام الصلاحيات</h3>
+<table><tr><th>الصلاحية</th><th>المالك</th><th>مشرف</th><th>مراجع</th></tr>
+<tr><td>عرض الطلبات</td><td>✅</td><td>✅</td><td>✅</td></tr>
+<tr><td>قبول / رفض الطلبات</td><td>✅</td><td>✅</td><td>❌</td></tr>
+<tr><td>حذف الطلبات</td><td>✅</td><td>❌</td><td>❌</td></tr>
+<tr><td>فتح وإغلاق التقديم</td><td>✅</td><td>❌</td><td>❌</td></tr>
+<tr><td>منح وسحب الصلاحيات</td><td>✅</td><td>❌</td><td>❌</td></tr></table>
+<p style="margin-top:10px">تُمنح الصلاحيات بالمعرّف من بطاقة «منح صلاحية بالمعرّف» (للمالك فقط).</p></div>
+</section></div></div>
+
+<footer>© CFW Family</footer>
+
+<div class="ov" id="ov"><div class="pn">
+<h3>⚙️ الإعدادات</h3>
+<label>المظهر</label><div class="opt" id="oTheme"><button data-v="auto">تلقائي</button><button data-v="dark">🌙 داكن</button><button data-v="light">☀️ فاتح</button></div>
+<label>لون الموقع</label><div class="opt" id="oAcc"></div>
+<label>حجم الخط</label><div class="opt" id="oSize"><button data-v="1">عادي</button><button data-v="2">كبير</button></div>
+<button class="btn" id="closeSet" style="width:100%">تم</button>
+</div></div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
